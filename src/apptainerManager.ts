@@ -20,7 +20,7 @@ export class ApptainerManager {
 
     private updateApptainerPath() {
         const config = vscode.workspace.getConfiguration('devtainer');
-        
+
         // Use remote-specific path if we're in Remote-SSH and it's configured
         if (RemoteContext.isRemoteSSH()) {
             const remotePath = config.get<string>('remoteApptainerPath', '');
@@ -30,14 +30,14 @@ export class ApptainerManager {
                 return;
             }
         }
-        
+
         // Fall back to standard path
         this.apptainerPath = config.get('apptainerPath', 'apptainer');
     }
 
     async checkApptainerInstalled(): Promise<boolean> {
         const remoteInfo = RemoteContext.isRemoteSSH() ? ' on remote host' : '';
-        
+
         try {
             // Try apptainer first
             const { stdout } = await exec(`${this.apptainerPath} --version`);

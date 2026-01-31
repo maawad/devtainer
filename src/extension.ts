@@ -13,7 +13,7 @@ export function activate(context: vscode.ExtensionContext) {
     // Initialize output channel for logging
     outputLogger = new OutputChannelLogger('Devtainer');
     outputLogger.info('Devtainer extension activated');
-    
+
     // Log remote context information
     outputLogger.info(`Environment: ${RemoteContext.getRemoteInfo()}`);
     if (RemoteContext.isRemoteSSH()) {
@@ -28,7 +28,7 @@ export function activate(context: vscode.ExtensionContext) {
         if (!installed) {
             const remoteContext = RemoteContext.isRemoteSSH() ? ' on remote host' : '';
             const message = `Apptainer/Singularity not found${remoteContext}. Please install Apptainer to use this extension.`;
-            
+
             vscode.window.showWarningMessage(
                 message,
                 'Installation Guide'
