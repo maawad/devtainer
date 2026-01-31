@@ -1,0 +1,116 @@
+{
+    "name": "devtainer",
+    "displayName": "Devtainer - Dev Containers for Apptainer",
+    "description": "Develop inside Apptainer/Singularity containers using the Dev Container specification",
+    "version": "0.1.0",
+    "publisher": "mawad",
+    "engines": {
+        "vscode": "^1.85.0"
+    },
+    "categories": [
+        "Other",
+        "Programming Languages"
+    ],
+    "keywords": [
+        "devcontainer",
+        "apptainer",
+        "singularity",
+        "container",
+        "remote"
+    ],
+    "activationEvents": [
+        "onStartupFinished",
+        "workspaceContains:.devcontainer/devcontainer.json",
+        "workspaceContains:.devcontainer.json"
+    ],
+    "main": "./dist/extension.js",
+    "contributes": {
+        "commands": [
+            {
+                "command": "devtainer.openInContainer",
+                "title": "Devtainer: Open Folder in Container"
+            },
+            {
+                "command": "devtainer.rebuildContainer",
+                "title": "Devtainer: Rebuild Container"
+            },
+            {
+                "command": "devtainer.attachToContainer",
+                "title": "Devtainer: Attach to Running Container"
+            },
+            {
+                "command": "devtainer.createDevContainer",
+                "title": "Devtainer: Add Dev Container Configuration"
+            },
+            {
+                "command": "devtainer.showLogs",
+                "title": "Devtainer: Show Container Logs"
+            }
+        ],
+        "configuration": {
+            "title": "Devtainer",
+            "properties": {
+                "devtainer.apptainerPath": {
+                    "type": "string",
+                    "default": "apptainer",
+                    "description": "Path to apptainer/singularity executable"
+                },
+                "devtainer.defaultImage": {
+                    "type": "string",
+                    "default": "docker://ubuntu:22.04",
+                    "description": "Default container image to use"
+                },
+                "devtainer.bindMounts": {
+                    "type": "array",
+                    "default": [],
+                    "description": "Additional bind mounts (format: /host/path:/container/path)"
+                },
+                "devtainer.overlaySize": {
+                    "type": "number",
+                    "default": 1024,
+                    "description": "Overlay filesystem size in MB"
+                },
+        "devtainer.enableFakeroot": {
+          "type": "boolean",
+          "default": false,
+          "description": "Enable fakeroot for unprivileged builds"
+        },
+        "devtainer.remoteApptainerPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to apptainer on remote SSH host (if different from local). Leave empty to use devtainer.apptainerPath"
+        },
+        "devtainer.remoteCachePath": {
+          "type": "string",
+          "default": "~/.cache/devtainer",
+          "description": "Cache directory for containers on remote host"
+        }
+            }
+        }
+    },
+    "scripts": {
+        "vscode:prepublish": "npm run package",
+        "compile": "webpack",
+        "watch": "webpack --watch",
+        "package": "webpack --mode production --devtool hidden-source-map",
+        "compile-tests": "tsc -p . --outDir out",
+        "watch-tests": "tsc -p . -w --outDir out",
+        "pretest": "npm run compile-tests && npm run compile && npm run lint",
+        "lint": "eslint src --ext ts",
+        "test": "node ./out/test/runTest.js"
+    },
+    "devDependencies": {
+        "@types/node": "^20.x",
+        "@types/vscode": "^1.85.0",
+        "@typescript-eslint/eslint-plugin": "^6.x",
+        "@typescript-eslint/parser": "^6.x",
+        "eslint": "^8.x",
+        "ts-loader": "^9.5.0",
+        "typescript": "^5.3.0",
+        "webpack": "^5.89.0",
+        "webpack-cli": "^5.1.4"
+    },
+    "dependencies": {
+        "yaml": "^2.3.4"
+    }
+}
